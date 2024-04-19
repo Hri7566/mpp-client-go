@@ -4,13 +4,13 @@ import (
 	"log"
 	"strconv"
 
-	"github.com/syndtr/goleveldb/leveldb"
+	badger "github.com/dgraph-io/badger/v4"
 )
 
 var db leveldb.DB
 
 func SetupDb() {
-	db, err := leveldb.OpenFile("./bot2024.db", nil)
+	db, err := badger.Open(badger.DefaultOptions("./bot2024.db"))
 
 	if err != nil {
 		log.Fatal(err)

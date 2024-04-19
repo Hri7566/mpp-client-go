@@ -243,7 +243,7 @@ func ReceiveBMessage(ws *websocket.Conn) {
 func ReceiveHiMessage(ws *websocket.Conn, msg *HiMessage) {
 	println("I am " + msg.User.Name)
 
-	chstr := "[{\"m\":\"ch\",\"_id\":\"✧𝓓𝓔𝓥 𝓡𝓸𝓸𝓶✧\"}]"
+	chstr := "[{\"m\":\"ch\",\"_id\":\"Sans' Comedy Corner\"}]"
 	// println("Sending ch message: " + chstr)
 	err2 := ws.WriteMessage(1, []byte(chstr))
 	if err2 != nil {
