@@ -1,12 +1,12 @@
 package mpp
 
-type MppUser struct {
+type User struct {
 	Uid   string `json:"_id"`
 	Name  string `json:"name"`
 	Color string `json:"color"`
 }
 
-type MppParticipant struct {
-	MppUser
+type Participant struct {
+	User
 	Id string `json:"id"`
 }

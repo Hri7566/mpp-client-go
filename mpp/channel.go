@@ -1,19 +1,19 @@
 package mpp
 
-type MppChannel struct {
-	Id       string             `json:"_id"`
-	Id2      string             `json:"id"`
-	Crown    MppCrown           `json:"crown"`
-	Settings MppChannelSettings `json:"settings"`
+type Channel struct {
+	Id       string          `json:"_id"`
+	Id2      string          `json:"id"`
+	Crown    Crown           `json:"crown"`
+	Settings ChannelSettings `json:"settings"`
 }
 
-type MppCrown struct {
+type Crown struct {
 	ParticipantId string  `json:"participantId"`
 	UserId        string  `json:"userId"`
 	StartPos      Vector2 `json:"startPos"`
 	EndPos        Vector2 `json:"endPos"`
 }
 
-type MppChannelSettings struct {
+type ChannelSettings struct {
 	// TODO
 }

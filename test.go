@@ -1,4 +1,4 @@
-package main
+package mppclient
 
 import (
 	"encoding/json"
@@ -8,7 +8,6 @@ import (
 	"net/url"
 	"os"
 	"os/signal"
-	"strconv"
 	"strings"
 	"time"
 
@@ -16,15 +15,18 @@ import (
 
 	"github.com/gorilla/websocket"
 	"github.com/joho/godotenv"
+	v8 "rogchap.com/v8go"
 )
 
 var addr = flag.String("addr", "mppclone.com:8443", "websocket address")
 
 var token string
+var ctx *v8.Context
 
 func main() {
+	ctx = v8.NewContext()
+
 	helpCommands = commands
-	SetupDb()
 	flag.Parse()
 	log.SetFlags(0)
 
@@ -178,7 +180,8 @@ func ReceiveNqMessage(msg *mpp.NoteQuotaMppMessage) {
 func ReceiveHiMessage(ws *websocket.Conn, msg *mpp.HiMppMessage) {
 	println("I am " + msg.User.Name)
 
-	chstr := "[{\"m\":\"ch\",\"_id\":\"✧𝓓𝓔𝓥 𝓡𝓸𝓸𝓶✧\"}]"
+	chid := "{command-test}"
+	chstr := "[{\"m\":\"ch\",\"_id\":\"" + chid + "\"}]"
 	// println("Sending ch message: " + chstr)
 	err2 := ws.WriteMessage(1, []byte(chstr))
 	if err2 != nil {
@@ -227,26 +230,23 @@ var commands []Command = []Command{
 	{
 		Id: "about",
 		Callback: func(ws *websocket.Conn, data *CommandData) string {
-			return "written in go version go1.22.2 linux/amd64"
+			return "compiled with go version go1.22.3 linux/amd64"
 		},
 	},
 	{
-		Id: "me",
+		Id: "js",
 		Callback: func(ws *websocket.Conn, data *CommandData) string {
-			bal, err := GetBalance(data.Part.Uid)
+			argcat := data.Args[1:]
+			ctx = v8.NewContext()
+			val, err := ctx.RunScript(strings.Join(argcat, " "), "script.js")
 
 			if err != nil {
-				log.Println(err)
-				return "An error has occurred."
+				out := fmt.Sprintf("%v", err)
+				return "Error: " + out
+			} else {
+				out := fmt.Sprintf("%v", val)
+				return "Output: " + out
 			}
-
-			return "Your balance: " + strconv.FormatFloat(bal, 'f', -1, 64)
-		},
-	},
-	{
-		Id: "nu",
-		Callback: func(ws *websocket.Conn, data *CommandData) string {
-			return "I'd just like to interject for a moment. What you're refering to as Linux, is in fact, GNU/Linux, or as I've recently taken to calling it, GNU plus Linux. Linux is not an operating system unto itself, but rather another free component of a fully functioning GNU system made useful by the GNU corelibs, shell utilities and vital system components comprising a full OS as defined by POSIX."
 		},
 	},
 }
