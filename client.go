@@ -1,4 +1,4 @@
-package mppclient
+package mppclientgo
 
 import (
 	"log"
@@ -9,7 +9,8 @@ import (
 )
 
 type Client struct {
-	Ws *websocket.Conn
+	Ws      *websocket.Conn
+	started bool
 
 	Uri   string
 	Token string
@@ -84,15 +85,29 @@ func (c *Client) IsConnecting() bool {
 }
 
 func (c *Client) Start() {
-	// TODO
+	if c.started {
+		return
+	}
+
+	c.started = true
+	c.connect()
 }
 
 func (c *Client) Stop() {
+	if !c.started {
+		return
+	}
 
+	c.started = false
+	c.Ws.Close()
 }
 
 func (c *Client) connect() {
 	// TODO
+
+	if c.Ws == nil {
+
+	}
 }
 
 func (c *Client) bindEventListners() {

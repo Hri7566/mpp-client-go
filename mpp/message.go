@@ -13,8 +13,8 @@ type MppTimeMessage struct {
 
 type HiMppMessage struct {
 	MppTimeMessage
-	User MppUser `json:"u"`
-	Motd string  `json:"motd"`
+	User User   `json:"u"`
+	Motd string `json:"motd"`
 }
 
 type NoteQuotaMppMessage struct {
@@ -26,8 +26,8 @@ type NoteQuotaMppMessage struct {
 
 type ChatMppMessage struct {
 	MppTimeMessage
-	Message string         `json:"a"`
-	Part    MppParticipant `json:"p"`
+	Message string      `json:"a"`
+	Part    Participant `json:"p"`
 }
 
 type TimeMppMessage struct {
@@ -37,6 +37,6 @@ type TimeMppMessage struct {
 
 type ChannelMppMessage struct {
 	MppMessage
-	Channel      MppChannel       `json:"ch"`
-	Participants []MppParticipant `json:"ppl"`
+	Channel      Channel       `json:"ch"`
+	Participants []Participant `json:"ppl"`
 }

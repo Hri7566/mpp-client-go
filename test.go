@@ -1,4 +1,4 @@
-package mppclient
+package mppclientgo
 
 import (
 	"encoding/json"
@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Hri7566/mpp-client-go/events"
 	"github.com/Hri7566/mpp-client-go/mpp"
 
 	"github.com/gorilla/websocket"
-	"github.com/joho/godotenv"
 	v8 "rogchap.com/v8go"
 )
 
@@ -24,20 +24,32 @@ var token string
 var ctx *v8.Context
 
 func main() {
-	ctx = v8.NewContext()
+	evt := events.NewEventEmitter()
 
-	helpCommands = commands
-	flag.Parse()
-	log.SetFlags(0)
-
-	err := godotenv.Load()
-	if err != nil {
-		log.Fatal(err)
+	log := func(args ...any) {
+		fmt.Println(args[0])
 	}
 
-	token = os.Getenv("MPPNET_TOKEN")
+	evt.On("log", log)
 
-	StartSocket(addr)
+	evt.Emit("log", "hello, world")
+
+	/*
+		ctx = v8.NewContext()
+
+		helpCommands = commands
+		flag.Parse()
+		log.SetFlags(0)
+
+		err := godotenv.Load()
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		token = os.Getenv("MPPNET_TOKEN")
+
+		StartSocket(addr)
+	*/
 }
 
 func StartSocket(address *string) {
