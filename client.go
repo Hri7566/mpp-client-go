@@ -1,6 +1,7 @@
 package mppclientgo
 
 import (
+	"encoding/json"
 	"log"
 	"net/url"
 
@@ -115,15 +116,21 @@ func (c *Client) bindEventListners() {
 }
 
 func (c *Client) Send(raw string) {
-	// TODO
+	c.Ws.WriteMessage(websocket.TextMessage, []byte(raw))
 }
 
 func (c *Client) SendArray(arr any) {
-	// TODO
+	// Stringify array to JSON and send
+	data, _ := json.Marshal(arr)
+	c.Ws.WriteMessage(websocket.TextMessage, data)
 }
 
 func (c *Client) SetChannel(id string, set any) {
-	// TODO
+	// Send channel message
+	c.SendArray([]any{map[string]any{
+		"m":   "ch",
+		"set": set,
+	}})
 }
 
 func (c *Client) GetChannelSetting(key string) {

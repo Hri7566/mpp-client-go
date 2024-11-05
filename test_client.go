@@ -1,4 +1,4 @@
-package mppclientgo
+package main
 
 import (
 	"encoding/json"
