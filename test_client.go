@@ -11,45 +11,46 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Hri7566/mpp-client-go/events"
 	"github.com/Hri7566/mpp-client-go/mpp"
+
+	"github.com/joho/godotenv"
 
 	"github.com/gorilla/websocket"
 	v8 "rogchap.com/v8go"
 )
 
-var addr = flag.String("addr", "mppclone.com:8443", "websocket address")
+var addr = flag.String("addr", "mppclone.com", "websocket address")
 
 var token string
 var ctx *v8.Context
 
 func main() {
-	evt := events.NewEventEmitter()
-
-	log := func(args ...any) {
-		fmt.Println(args[0])
-	}
-
-	evt.On("log", log)
-
-	evt.Emit("log", "hello, world")
+	//evt := events.NewEventEmitter()
 
 	/*
-		ctx = v8.NewContext()
-
-		helpCommands = commands
-		flag.Parse()
-		log.SetFlags(0)
-
-		err := godotenv.Load()
-		if err != nil {
-			log.Fatal(err)
+		log := func(args ...any) {
+			fmt.Println(args[0])
 		}
-
-		token = os.Getenv("MPPNET_TOKEN")
-
-		StartSocket(addr)
 	*/
+
+	//evt.On("log", log)
+
+	//evt.Emit("log", "hello, world")
+
+	ctx = v8.NewContext()
+
+	helpCommands = commands
+	flag.Parse()
+	//log.SetFlags(0)
+
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	token = os.Getenv("MPPNET_TOKEN")
+
+	StartSocket(addr)
 }
 
 func StartSocket(address *string) {
@@ -192,7 +193,8 @@ func ReceiveNqMessage(msg *mpp.NoteQuotaMppMessage) {
 func ReceiveHiMessage(ws *websocket.Conn, msg *mpp.HiMppMessage) {
 	println("I am " + msg.User.Name)
 
-	chid := "{command-test}"
+	//chid := "{command-test}"
+	chid := "cheez"
 	chstr := "[{\"m\":\"ch\",\"_id\":\"" + chid + "\"}]"
 	// println("Sending ch message: " + chstr)
 	err2 := ws.WriteMessage(1, []byte(chstr))
